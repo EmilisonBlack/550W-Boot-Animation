@@ -1,6 +1,16 @@
 # 550W 开机动画｜为了这 2.5 秒，我折腾到了凌晨一点半
 
-**[下载离线动画和源码](https://github.com/EmilisonBlack/550W-Boot-Animation/archive/refs/heads/main.zip)** · 解压后双击 `index.html`，按 `F` 全屏、`R` 重播。浏览器版只做演示，不读取硬件，也不改启动设置。
+**[下载全部源码 ZIP](https://github.com/EmilisonBlack/550W-Boot-Animation/archive/refs/heads/main.zip)**　·　**[原生 UEFI 复刻指南](native/README.md)**　·　[播放器源码](native/main.c)
+
+| 想看到什么 | 从哪里开始 |
+| --- | --- |
+| 现在就看一遍 | 解压后双击 `index.html`，按 `F` 全屏、`R` 重播。浏览器版使用模拟数据。 |
+| 在系统启动前看自检和动画 | [编译 x64 UEFI 版](native/README.md#build)，用虚拟机或单独的 FAT32 U 盘试播。 |
+| 播完自动进入 Windows | 先读 [Windows 接力与恢复](native/README.md#windows)。程序使用独立入口，只加载同分区的原版启动器。 |
+
+> **下面是最初的开发纪实。** 现在公开的原生版本重新设计了动画编码和启动路径，不再绑定我的电脑。请按上面的复刻指南操作，保留系统原有的引导文件。新版已经过 QEMU 和 Windows PE 验证，暂未覆盖各品牌真机。
+
+## 那次什么都没发生的重启
 
 2026 年 12 月 23 日，凌晨 00:42。安装脚本打出了最后一句话。
 
